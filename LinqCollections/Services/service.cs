@@ -76,20 +76,20 @@ public class Service
             .Where(p => p.Age > minAge)
             .ToList();
 
-        Console.WriteLine($"\n-- Patients older than {minAge} (method syntax) --");
+        Console.WriteLine($"\n-- Patients older than {minAge} --");
         foreach (var p in result)
             Console.WriteLine($"  {p.Name} | Age: {p.Age}");
     }
 
-    public void FilterByAgeQuerySyntax(int minAge)
+    public void FilterByAge(int minAge)
     {
         var result = from p in _patients
                      where p.Age > minAge
                      select p;
 
-        Console.WriteLine($"\n-- Patients older than {minAge} (query syntax) --");
+        Console.WriteLine($"\n-- Patients older than {minAge} --");
         foreach (var p in result)
-            Console.WriteLine($"  {p.Name} | Age: {p.Age}");
+            Console.WriteLine($"{p.Name} | Age: {p.Age}");
     }
 
     public void ListPatientNames()
@@ -100,12 +100,12 @@ public class Service
 
         Console.WriteLine("\n-- Patient names --");
         foreach (var name in names)
-            Console.WriteLine($"  {name}");
+            Console.WriteLine($"{name}");
     }
 
     public void OrderByAge()
     {
-        var ascending  = _patients.OrderBy(p => p.Age);
+        var ascending = _patients.OrderBy(p => p.Age);
         var descending = _patients.OrderByDescending(p => p.Age);
 
         Console.WriteLine("\n-- Ordered by age ascending --");
@@ -124,9 +124,9 @@ public class Service
         Console.WriteLine("\n-- Patients grouped by pet race --");
         foreach (var group in groups)
         {
-            Console.WriteLine($"  Race: '{group.Key}'");
+            Console.WriteLine($"Race: '{group.Key}'");
             foreach (var p in group)
-                Console.WriteLine($"    - {p.Name} | Pet: {p.Pet.PetName}");
+                Console.WriteLine($" - {p.Name} | Pet: {p.Pet.PetName}");
         }
     }
 
@@ -143,13 +143,13 @@ public class Service
     {
         bool anyUnknownBreed = _patients.Any(p => p.Pet.Race == "");
         bool allHaveSymptoms = _patients.All(p => !string.IsNullOrEmpty(p.Symptoms));
-        int totalPatients    = _patients.Count();
-        int patientsOver40   = _patients.Count(p => p.Age > 40);
+        int totalPatients = _patients.Count();
+        int patientsOver40 = _patients.Count(p => p.Age > 40);
 
         Console.WriteLine($"\n-- Any patient with unknown breed: {anyUnknownBreed}");
-        Console.WriteLine($"-- All patients have symptoms:     {allHaveSymptoms}");
-        Console.WriteLine($"-- Total patients:                 {totalPatients}");
-        Console.WriteLine($"-- Patients over 40:               {patientsOver40}");
+        Console.WriteLine($"-- All patients have symptoms: {allHaveSymptoms}");
+        Console.WriteLine($"-- Total patients: {totalPatients}");
+        Console.WriteLine($"-- Patients over 40: {patientsOver40}");
     }
 
     public void ChainedQueryExample()
@@ -161,16 +161,16 @@ public class Service
 
         Console.WriteLine("\n-- Labrador/Bulldog owners ordered by age --");
         foreach (var item in result)
-            Console.WriteLine($"  {item.Name} | Age: {item.Age} | Pet: {item.PetName} ({item.Race})");
+            Console.WriteLine($"{item.Name} | Age: {item.Age} | Pet: {item.PetName} ({item.Race})");
     }
 
     public void YoungestAndOldest()
     {
         Patient youngest = _patients.OrderBy(p => p.Age).First();
-        Patient oldest   = _patients.OrderByDescending(p => p.Age).First();
+        Patient oldest = _patients.OrderByDescending(p => p.Age).First();
 
         Console.WriteLine($"\n-- Youngest: {youngest.Name} | Age: {youngest.Age}");
-        Console.WriteLine($"-- Oldest:   {oldest.Name} | Age: {oldest.Age}");
+        Console.WriteLine($"-- Oldest: {oldest.Name} | Age: {oldest.Age}");
     }
 
     public void CountPetsByRace()
@@ -199,6 +199,6 @@ public class Service
 
         Console.WriteLine("\n-- Patient names uppercase & alphabetical --");
         foreach (var name in names)
-            Console.WriteLine($"  {name}");
+            Console.WriteLine($"{name}");
     }
 }

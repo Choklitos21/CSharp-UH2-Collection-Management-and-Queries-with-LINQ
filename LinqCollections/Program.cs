@@ -81,7 +81,7 @@ while (running)
         case "6":
             Console.Write("Minimum age: ");
             if (int.TryParse(Console.ReadLine(), out int minAge6))
-                svc.FilterByAgeQuerySyntax(minAge6);
+                svc.FilterByAge(minAge6);
             else
                 Console.WriteLine("Invalid age.");
             break;
